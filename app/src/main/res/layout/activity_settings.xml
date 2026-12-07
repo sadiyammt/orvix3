@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/settingsScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⚙  Settings"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:layout_marginBottom="4dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Manage backup, file filters and device permissions"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="18dp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" app:cardCornerRadius="20dp"
+            app:cardElevation="1dp" app:strokeWidth="1dp" app:strokeColor="?attr/colorOutline">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Backup configuration" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" android:layout_marginBottom="8dp" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/checkIncludeExisting" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="Upload existing files"
+                    android:textStyle="bold" android:textSize="15sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="When enabled, files already on the phone before the first backup are included. This may use significant data and storage."
+                    android:textSize="12sp" android:textColor="@color/text_secondary"
+                    android:layout_marginBottom="12dp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Backup order for existing files" android:textStyle="bold" android:layout_marginTop="4dp" />
+                <RadioGroup android:id="@+id/radioOrder" android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <RadioButton android:id="@+id/radioOldestFirst" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:text="Oldest to newest" />
+                    <RadioButton android:id="@+id/radioNewestFirst" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:text="Newest to oldest" />
+                </RadioGroup>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="New photos and videos are prioritized automatically."
+                    android:textSize="12sp" android:textColor="@color/text_secondary" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:hint="Skip files larger than (MB, 0 = no limit)">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editMaxFileSizeMb" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" app:cardCornerRadius="20dp"
+            app:cardElevation="1dp" app:strokeWidth="1dp" app:strokeColor="?attr/colorOutline">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="File exclusions" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" android:layout_marginBottom="8dp" />
+                <CheckBox android:id="@+id/checkSkipImages" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Skip images (JPG, PNG, etc.)" />
+                <CheckBox android:id="@+id/checkSkipVideos" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Skip videos" />
+                <CheckBox android:id="@+id/checkSkipAudio" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Skip audio" />
+                <CheckBox android:id="@+id/checkSkipDocuments" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Skip documents (PDF, DOC, TXT, etc.)" />
+                <CheckBox android:id="@+id/checkSkipArchives" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Skip archives (ZIP, RAR, etc.)" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnSaveFileSettings"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:text="Save backup settings" app:cornerRadius="14dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/permissionCard"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" app:cardCornerRadius="20dp"
+            app:cardElevation="1dp" app:strokeWidth="1dp" app:strokeColor="?attr/colorOutline">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Storage &amp; SIM permissions" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" android:layout_marginBottom="8dp" />
+                <TextView android:id="@+id/txtStoragePermissionStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Storage / media: checking…" android:textStyle="bold" android:paddingVertical="4dp" />
+                <TextView android:id="@+id/txtSimInfo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="SIM status: not checked" android:textStyle="bold" android:paddingVertical="6dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnReadSimInfo"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="Read SIM status / operator" app:cornerRadius="14dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnGrantPermissions"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Grant next permission" app:cornerRadius="14dp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Permissions are requested one at a time. Android may open a separate system settings page for All files access."
+                    android:textSize="12sp" android:textColor="@color/text_secondary" android:layout_marginTop="6dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" app:cardCornerRadius="20dp"
+            app:cardElevation="1dp" app:strokeWidth="1dp" app:strokeColor="?attr/colorOutline">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Notifications" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" android:layout_marginBottom="8dp" />
+                <TextView android:id="@+id/txtPostNotificationStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="App notifications: checking…" android:textStyle="bold" android:paddingVertical="4dp" />
+                <TextView android:id="@+id/txtNotificationAccessStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Notification access: checking…" android:textStyle="bold" android:paddingVertical="4dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnNotificationAccess"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                    android:text="Enable notification access" app:cornerRadius="14dp" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchNotificationLogging" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="Upload notification logs"
+                    android:textStyle="bold" android:layout_marginTop="10dp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Notification logging works independently of the backup switch. Notifications containing Tk are skipped."
+                    android:textSize="12sp" android:textColor="@color/text_secondary" android:layout_marginTop="2dp" />
+                <TextView android:id="@+id/txtLoggingStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Notification log upload: checking…" android:textStyle="bold" android:paddingVertical="4dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" app:cardCornerRadius="20dp"
+            app:cardElevation="1dp" app:strokeWidth="1dp" app:strokeColor="?attr/colorOutline">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Background &amp; protection" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" android:layout_marginBottom="8dp" />
+                <TextView android:id="@+id/txtBatteryStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Battery unrestricted: checking…" android:textStyle="bold" android:paddingVertical="4dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnBatteryOptimization"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="Allow background activity" app:cornerRadius="14dp" />
+                <TextView android:id="@+id/txtDeviceAdminStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Uninstall protection: checking…" android:textStyle="bold" android:paddingVertical="4dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnDeviceAdmin"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Enable uninstall protection" app:cornerRadius="14dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" app:cardCornerRadius="20dp"
+            app:cardElevation="1dp" app:strokeWidth="1dp" app:strokeColor="?attr/colorOutline">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Network &amp; startup" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" android:layout_marginBottom="8dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnDataUsage"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="Open data usage settings" app:cornerRadius="14dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnAutostart"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Open autostart settings" app:cornerRadius="14dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnRefreshPermissions"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Refresh statuses" app:cornerRadius="14dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>
